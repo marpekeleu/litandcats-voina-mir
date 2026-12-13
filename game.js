@@ -59,9 +59,7 @@ function sky(){
 let el=$('canvas'),g=el.getContext('2d'),w=el.width=innerWidth,h=el.height=innerHeight,s=31,r=()=>((s=s*16807%2147483647)/2147483647)
 for(let i=0;i<w*h/2200;i++){let x=r()*w,y=r()*h,a=r()*1.7;g.fillStyle='rgba(255,255,255,'+(.25+r()*.7)+')';g.beginPath();g.arc(x,y,a,0,7);g.fill();if(i%15===0){g.fillRect(x-4,y-.6,8,1.2);g.fillRect(x-.6,y-5,1.2,10)}}
 if(w>760){g.fillStyle='#ffedbe';g.shadowColor='#ffe4a3';g.shadowBlur=30;g.beginPath();g.arc(w*.81,113,26,0,7);g.fill();g.shadowBlur=0}
-for(let j=0;j<3;j++){g.fillStyle=['#a69ac1','#cbc4df','#f7f3ff'][j]
-for(let x=0;x<w;x++){let y=h-54+j*20+12*Math.sin(x/107+j)+9*Math.cos(x/53);g.fillRect(x,y,1,h-y)
-if(r()<.045){let a=9+r()*48;for(let k=0;k<3;k++){g.beginPath();g.moveTo(x,y-a+k*a*.25);g.lineTo(x-a*.19,y-a*.48+k*a*.25);g.lineTo(x+a*.19,y-a*.48+k*a*.25);g.fill()}}}}}
+}
 sky();onresize=sky
 const events=rounds.flatMap(r=>r.slice(2)).sort((a,b)=>a[0]-b[0])
 const periods=[[29,'1805'],[32,'1806'],[40,'1807'],[44,'1809'],[47,'1810'],[56,'Зима 1811–1812'],[69,'Лето 1812'],[73,'Бородино · 1812'],[88,'Сентябрь 1812'],[102,'Октябрь 1812'],[110,'1813'],[118,'1820']]
