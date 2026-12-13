@@ -1,0 +1,67 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Война и мир • Навигатор по роману</title>
+<style>
+#board.final{row-gap:16px}
+.final:before{display:none}
+@media(min-width:761px){
+.final .card img{height:clamp(75px,11vh,135px)}
+.final .card{font-size:16px;gap:5px}
+.final .slot{gap:9px}
+.final b{height:28px;width:28px;line-height:28px}
+body:has(.final):has(main:not([hidden])) h1{font-size:46px;margin:-52px auto 10px;width:48%}
+}
+#line{max-width:930px;margin:auto;background:#fff9eb;border-radius:26px;padding:22px}
+#line nav{position:sticky;top:0;background:#fff9eb;padding:10px 0;z-index:2;border-bottom:1px solid #e8d8bc}
+#line button{background:#ffe3a2}
+#list{max-width:720px;margin:auto;text-align:left;position:relative;padding-bottom:14px}
+#list:before{content:'';position:absolute;left:25px;top:12px;bottom:60px;border-left:3px solid #e4ad6f}
+article,h3{position:relative;display:flex;align-items:center}
+h3{background:#ffdf9a;border-radius:16px;width:fit-content;padding:6px 17px;font:25px lazy;margin:24px 0 14px}
+article{margin:10px 0 10px 58px;gap:16px;padding:8px;background:white;border-radius:13px;font-weight:600;box-shadow:0 2px 6px #38274912}
+article b{position:absolute;left:-50px;text-align:center;background:#f7c5d5}
+article img{width:110px;height:76px;object-fit:cover;border-radius:8px}
+article small{display:block;color:#695c70;margin-top:6px;font:16px Arial}
+@media(max-width:600px){#line{padding:9px}#line nav{justify-content:center}#line h2{order:-1;width:100%}article img{width:64px;height:68px}article{gap:7px;font-size:16px;margin-left:49px}article b{left:-41px}#list:before{left:21px}}
+@font-face{font-family:lazy;src:url(lazy.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#302946;font:17px Arial,sans-serif;background:linear-gradient(#292956,#605b92 39%,#b0a7d1 72%,#ffded7) fixed;min-height:100svh;text-align:center;padding:20px 4% 110px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:-1}
+header,nav,footer,.brand,.controls,button{display:flex;align-items:center;justify-content:center;gap:12px}
+header,nav{justify-content:space-between}header,main{max-width:1280px;margin:auto}
+button,.brand,select{font:21px/1.05 lazy;color:inherit;background:#fff9e9;border:0;border-radius:14px;padding:12px 19px;cursor:pointer}
+.brand{cursor:default;text-align:left;padding:4px 15px 4px 6px;gap:7px;font-size:19px;transform:rotate(-2deg)}.brand img{width:53px}
+header button{background:#ffffff12;color:white;border:1px solid #ffffff70;font:16px Arial;padding:11px 15px;border-radius:25px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+h1{font:clamp(54px,6vw,88px)/1 lazy;color:#ffda8d;margin:8px 0 12px;text-shadow:0 4px #473c70;letter-spacing:1px}
+h1 small{display:block;color:#fffbef;font-size:.45em;letter-spacing:2px}
+h1 span:before,h1 span:after{content:'✦';font: .38em Arial;vertical-align:middle;margin:0 .55em;color:#ffe8b1}
+main{background:#fff9eb;border-radius:26px;padding:24px 2.4% 26px;box-shadow:0 6px #ebddda,0 13px 30px #30204c38}
+nav{flex-wrap:wrap;gap:12px}select{appearance:none;padding:9px 36px 9px 14px;background:#ffe4a3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2L8 8L14 2' fill='none' stroke='%23302946' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}
+nav button,#answer{background:none;font:16px Arial;padding:8px;gap:7px}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5%;margin:20px 0 22px;position:relative}
+#board:before{content:'';position:absolute;top:17px;left:10%;right:10%;border-top:2px dashed #d1bda7}
+.slot{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:15px}
+b{background:#ffdfa0;width:36px;height:36px;border-radius:100%;font:24px/36px lazy}
+.card{background:white;border:1px solid #e6dcd1;box-shadow:0 4px 8px #6241261c;border-radius:12px;padding:8px;width:100%;flex:1;flex-direction:column;justify-content:flex-start;cursor:grab;touch-action:none;user-select:none;position:relative;gap:9px;font:600 clamp(16px,1.3vw,20px)/1.2 Arial}
+.card img{width:100%;aspect-ratio:1.18;object-fit:cover;border-radius:7px;pointer-events:none}
+.card:before{content:'';position:absolute;top:-7px;left:33%;width:34%;height:17px;transform:rotate(-5deg);background:#f6aec4eb;clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+.slot:nth-child(even) .card:before{background:#ffdc91ee;transform:rotate(5deg)}
+i{margin-top:auto;width:32px;height:14px;background:radial-gradient(circle,#aaa2af 1.6px,transparent 2px) 0 0/8px 7px}
+em{margin-top:auto;font:16px Arial}
+button:hover{filter:brightness(.96)}.card:hover{transform:translateY(-3px)}.picked,.target{outline:3px solid #9971d6}.target{background:#e8dcff}.good{background:#dbf4dc}.bad{background:#ffdadd}
+#check{background:linear-gradient(#ffca78,#ffaa50);box-shadow:0 4px #da8040,0 6px 10px #86502e33;padding:14px 32px;border-radius:30px;font-size:24px}
+#status{margin:0 0 16px}#status:empty,[hidden]{display:none}
+dialog{background:#fff9eb;border:none;border-radius:20px;color:inherit;max-width:min(90%,460px);line-height:1.5;padding:30px}dialog::backdrop{background:#211c44aa}dialog button{margin:auto;background:#ffcd7c}h2{font:32px lazy;margin:0}
+@media(max-width:980px){nav{justify-content:center}#instruction{order:3;width:100%}.card{font-size:16px;padding:5px}}
+@media(max-width:760px){body{padding:12px 3% 70px}.brand{font-size:15px}.brand img{width:40px}header button{font-size:14px;padding:9px}.controls{gap:5px}h1{font-size:45px;margin:18px 0}main{padding:14px}#board{display:flex;flex-direction:column;gap:9px;margin:13px 0}#board:before{display:none}.slot,.card{flex-direction:row;gap:9px;text-align:left}.card img{width:23%;aspect-ratio:1.1}.card:before{display:none}b{width:28px;height:28px;line-height:28px}.card{flex-wrap:wrap;display:grid;grid-template-columns:24% 1fr 16px}.card img{width:100%}i{width:16px;height:25px;margin:auto}em{grid-column:2/4;font-size:14px}select,nav button{font-size:15px}nav{gap:5px}#instruction{font-size:15px}footer{flex-wrap:wrap}#check{font-size:20px;padding:12px 20px}}
+</style>
+<canvas></canvas><header><div class="brand"><img src="logo.png">литература<br>и котики</div><div class="controls"><button onclick="help.showModal()">Как играть?</button><button aria-label="На весь экран" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
+<h1><small>Навигатор по роману</small><span>Война и мир</span></h1>
+<main><nav><select id="round" aria-label="Раунд"></select><div id="instruction">Перетащите события от самого раннего к самому позднему</div><button onclick="shuffle()"><svg viewBox="0 0 24 24"><path d="M3 5H6C12 5 12 19 18 19H22L19 16M22 19L19 22M3 19H6Q9 19 10 16M14 8Q16 5 18 5H22L19 2M22 5L19 8"/></svg>Перемешать</button></nav>
+<section id="board"></section><div id="status" role="status"></div>
+<footer><button id="check"></button><button hidden id="answer">Показать ответ</button></footer></main>
+<section id="line" hidden>
+<nav><button onclick="backToGame(false)">К раундам</button><h2>Вся хронология</h2><button onclick="backToGame(true)">Играть сначала</button></nav>
+<p>1805–1820 · 35 событий из шести раундов</p>
+<div id="list"></div>
+<footer><button onclick="scrollTo(0,0)">К началу линии</button><button onclick="backToGame(true)">Играть сначала</button></footer>
+</section>
+<dialog id="help"><h2>Как играть?</h2><p>Выберите раунд. Событие № 1 должно произойти раньше всех остальных.</p><p>Перетащите карточку на нужное место. Можно также нажать на две карточки по очереди, чтобы поменять их местами.</p><p>Нажмите «Проверить порядок». Зелёным отмечены верные позиции. Исправьте ошибки или откройте ответ с томами и частями.</p><p>В финале расставьте десять событий по порядку. После решения нажмите «Вся хронология», чтобы увидеть события всех раундов.</p><button onclick="help.close()">Понятно</button></dialog>
+<script src="game.js"></script></html>
